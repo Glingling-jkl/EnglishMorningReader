@@ -1,69 +1,29 @@
-# 英语早读机（English Morning Reader）
+﻿# 英语早读机
 
-Windows 桌面版「英语早读机」：面向英语早读/课堂默写的便携式绿色软件，作者 **2026计算机1班 喻灵智**。
+**作者：番禺职校2026届数字技术系新生**
 
-- 官网/下载：见右侧 Releases（Velopack 安装包与增量包）
-- 更新机制：软件内「设置 → 关于与维护 → 🔄 检查更新」直接从本仓库 Releases 检查并更新
-- 数据目录：程序目录下 `UserData/`（词库、录音、日志），升级不会丢失
+一个面向中职英语课堂的 Windows 桌面早读 / 听写 / 默写 / 单词检测工具，深蓝主题，绿色便携，支持 Velopack 增量更新。
 
-## 功能一览
+## 功能
 
-| 模块 | 说明 |
-| --- | --- |
-| 早读主界面 | 大字朗读、音标、词性+中文分行显示、卡拉 OK 进度、连续朗读/伴奏/录音 |
-| 词库 | 文件夹树 + 三态勾选 + 实时预览（词性/英文/音标/中文）、类型过滤、候选短语 |
-| 默写 | 选词 → 全屏默写（英默中 / 中默英），5×4 自适应占格、不截断 |
-| 听写 | 左侧题库格子（单击/框选）+ 右侧双环播放器：读两遍 → 停 1 秒 → 再读 → 等 N×语音时长 → 下一题 |
-| 单词检测 | 看中文说英文 / 看英文说中文，点卡片显示答案，支持顺序/乱序与滑动翻页 |
-| 小工具 | 设置 → 小工具：默写 / 听写 / 检测 / 抽取学号（默认 1–54，记住最大学号） |
-| 更新 | 设置 → 关于与维护 → 检查更新（GitHub Releases + Velopack 增量更新） |
+- 早读：自适应大字号显示、音标、朗读（Piper 本地 / 有道 / 浏览器 TTS 兜底）、音量条、自动朗读
+- 听写：左侧词块 + 右侧双环播放器，读两遍 → 停顿 → 等待作答 → 下一题，支持中英文
+- 默写：5×4 自适应词块，支持框选（鼠标/触摸）、拼写检查
+- 单词检测：3×2 卡片、翻页/滑动、看中→说英 / 看英→说中、显示答案、逐卡朗读
+- 词库：文件夹/单元树、批量删除、导入 HTML 模板、候选短语
+- 设置：Win11 风格卡片钻取导航（面包屑、搜索下拉、二级页面）
+- 更新：GitHub Releases 检查，支持 gh-proxy.com 镜像与多线程下载，下载源记忆
 
-## 技术栈
+## 系统要求
 
-- .NET 8（WPF，自包含 win-x64）
-- SQLite（`Microsoft.Data.Sqlite`）本地词库；ECDICT 离线词典
-- AVALONEDIT 编辑器；NAudio 录音/回放；WebView2 兜底 TTS
-- Velopack 打包与增量更新（Setup.exe / Portable.zip / delta nupkg）
-- 语音：Piper（英文本地）、系统中文语音（SAPI）、有道/浏览器兜底
+- Windows 10/11 x64
+- 无需安装 .NET（自包含）
 
-## 目录结构
+## 下载
 
-```
-src/EnglishMorningReader          # 主程序（WPF）
-  Core/                           # 路径、更新、TTS 等基础设施
-  Data/                           # SQLite 仓储与设置
-  Models/ Parsing/ Tts/ Ui/       # 模型、解析、语音、界面
-Vendor/                           # 第三方依赖（piper 运行时、离线词典等，不直接入库）
-Template/                         # 内置词库模板（HTML）
-tools/                            # 打包与发布脚本
-docs/                             # 发布说明、更新机制说明
-```
+在 [Releases](https://github.com/Glingling-jkl/EnglishMorningReader/releases) 下载最新完整版。
 
-> 说明：`Vendor/`、`ecdict_compact.db`、`*.onnx` 等大文件不入库；发布包通过 Releases 提供。
+## 更新说明
 
-## 构建（开发者）
-
-1. 安装 .NET 8 SDK；
-2. 把 Piper 运行时（`piper.exe`/`espeak-ng-data` 等）与 `en_US-lessac-medium.onnx` 放到 `Vendor/` 对应位置；
-3. 还原并构建：
-
-```powershell
-$env:NUGET_PACKAGES = "D:\nuget-packages"
-dotnet restore
-dotnet build src/EnglishMorningReader/EnglishMorningReader.csproj -c Release
-```
-
-## 打包与发布
-
-Velopack 打包脚本：`tools/pack_versioned.ps1 -Version 2.10.0`，产物在 `D:\EarlyReaderPublish\Releases`：
-
-- `EnglishMorningReader-<ver>-full.nupkg`
-- `EnglishMorningReader-<ver>-delta.nupkg`（增量）
-- `EnglishMorningReader-win-Setup.exe`
-- `EnglishMorningReader-win-Portable.zip`
-
-发布到 GitHub Releases 的步骤见 [docs/发布说明.md](docs/发布说明.md)。
-
-## 许可
-
-仅用于教学练习；第三方组件遵循各自许可证（Piper / Velopack / AvalonEdit / NAudio / WebView2 等）。
+- GitHub：官方 Release 地址
+- 镜像：国内可使用 `https://gh-proxy.com/` 加速（设置内提供下拉选择）
